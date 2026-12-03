@@ -71,7 +71,7 @@ const zenodoArchives = [
   { title: "Park boundaries (GeoJSON)",
     file: "nps-open-climate-data-v1.1.0-boundaries.zip",
     size: "1.3 MB",
-    desc: "PAD-US 4.1 proclamation polygons dissolved per park, simplified to 50 m, in WGS84. Includes all_parks.geojson FeatureCollection." },
+    desc: "PAD-US 4.1 proclamation polygons dissolved per park, simplified to 50 m, in WGS84. Includes all_parks.geojson FeatureCollection. (Chiricahua, added after v1.1.0, is not in this archive.)" },
 ];
 
 // Convenience endpoints: same content as the Zenodo summary / boundary
@@ -85,7 +85,7 @@ const liveEndpoints = [
   { title: "Per-park boundary GeoJSON",
     path: `${base}data/boundaries/<slug>.geojson`,
     example: `${base}data/boundaries/yellowstone.geojson`,
-    desc: "PAD-US 4.1 polygon for one park, in WGS84." },
+    desc: "PAD-US proclamation polygon for one park, in WGS84 (v4.1; v2.0 for Chiricahua)." },
   { title: "All-parks boundary FeatureCollection",
     path: `${base}data/boundaries/all_parks.geojson`,
     example: `${base}data/boundaries/all_parks.geojson`,
@@ -109,7 +109,7 @@ arc = nps.fetch_archive("boundaries")    # downloads + extracts the zip
     "@context": "https://schema.org",
     "@type": "Dataset",
     "name": "NPS Open Climate Data v1.1.0",
-    "description": "Pre-processed climate time series, Mann–Kendall + Theil–Sen trend tests, and monthly trend / seasonal-cycle decomposition for every one of the 63 US National Parks. Built on DAYMET v4, ERA5-Land, and USGS PAD-US 4.1 via Google Earth Engine.",
+    "description": "Pre-processed climate time series, Mann–Kendall + Theil–Sen trend tests, and monthly trend / seasonal-cycle decomposition for every one of the 63 US National Parks. Built on DAYMET v4, ERA5-Land, and USGS PAD-US boundaries (v2.0 in Google Earth Engine; v4.1 for Gateway Arch, Indiana Dunes, New River Gorge, and White Sands) via Google Earth Engine.",
     "url": "https://anniebritton.github.io/NPS-Open-Climate-Data/data/",
     "identifier": ["10.5281/zenodo.20054028", "https://doi.org/10.5281/zenodo.20054028"],
     "version": "v1.1.0",

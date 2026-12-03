@@ -3,7 +3,7 @@
 Pre-processed climate time series, trend tests, and a public website
 covering every one of the 64 US National Parks. Built on
 **DAYMET v4**, **ERA5-Land**, and **USGS PAD-US** boundaries (v2.0 in
-Earth Engine; v4.1 for parks redesignated after 2018) via Google Earth
+Earth Engine; v4.1 for Gateway Arch, Indiana Dunes, New River Gorge, and White Sands) via Google Earth
 Engine.
 
 - 🌐 **Site:** <https://anniebritton.github.io/NPS-Open-Climate-Data/>
@@ -168,10 +168,18 @@ python -c "import geopandas as gpd; print(gpd.read_file('boundaries/yellowstone.
 All 64 designated National Parks have raw daily series, annual /
 seasonal aggregates, Mann–Kendall + Theil–Sen trend tests, monthly
 trend / seasonal-cycle decomposition, and per-park JSON summaries
-committed under `site/public/data/parks/`. Three small island parks
-(American Samoa, Dry Tortugas, Virgin Islands) fall outside the
-gridded land-only datasets and render with an "outside land-grid
-coverage" badge instead of charts.
+committed under `site/public/data/parks/`. American Samoa and Virgin
+Islands fall outside DAYMET and are masked as ocean by ERA5-Land, so
+they have no climate series (values are null, not zero). Dry Tortugas
+has DAYMET Tmax, Tmin, and precipitation but no ERA5-Land variables,
+including mean temperature. Chiricahua, redesignated in October 2026,
+is on the site but not yet in the v1.1.0 Zenodo archive, so the
+`fetch_*` helpers raise for it until the next release.
+
+In v1.1.0, DAYMET had not yet published 2025, so for DAYMET-covered
+parks the 2025 Tmax, Tmin, and precipitation values fall back to
+ERA5-Land and srad/swe/vp end in 2024. Chiricahua, exported later,
+uses DAYMET for 2025. A full 64-park rerun will align them.
 
 | Coverage | Datasets used |
 | --- | --- |
@@ -184,8 +192,8 @@ own time series, in addition to the union-level summary.
 
 ## Open items
 
-- **Tiny-island temperature signal.** American Samoa, Dry Tortugas,
-  and Virgin Islands fall inside ERA5-Land pixels that are sea-masked
+- **Tiny-island temperature signal.** American Samoa, Dry Tortugas
+  (ERA5-Land variables only), and Virgin Islands fall inside ERA5-Land pixels that are sea-masked
   because the land fraction is too low for the ~11 km native grid,
   and DAYMET doesn't cover the offshore islands. The site labels them
   honestly ("outside land-grid coverage") but a real fix would pull

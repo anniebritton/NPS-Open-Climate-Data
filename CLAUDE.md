@@ -10,8 +10,8 @@ the deployed [methodology page](https://anniebritton.github.io/NPS-Open-Climate-
 Pre-processed climate time series, trend tests, monthly trend/seasonal
 decomposition, and a public Astro site covering every one of the 64 US
 National Parks. Built on **DAYMET v4**, **ERA5-Land**, and **USGS
-PAD-US** boundaries (v2.0 in Earth Engine; v4.1 for parks redesignated
-after 2018) via Google Earth Engine.
+PAD-US** boundaries (v2.0 in Earth Engine; v4.1 for Gateway Arch,
+Indiana Dunes, New River Gorge, and White Sands) via Google Earth Engine.
 
 The pipeline is one-shot per build — Earth Engine batch tasks export
 daily CSVs to Google Drive, the Python package aggregates them into

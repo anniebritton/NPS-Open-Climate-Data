@@ -116,7 +116,8 @@ def get_local_park_boundary(slug: str) -> ee.FeatureCollection | None:
     The EE catalog ships PAD-US v20, which pre-dates the 2018-2020
     redesignations of Gateway Arch, Indiana Dunes, New River Gorge, and
     White Sands — so ``get_park_boundary`` returns 0 features for them.
-    The repo carries a PAD-US 4.1 polygon for every park at
+    The repo carries a boundary polygon for every park (PAD-US 4.1, except
+    Chiricahua, which is the PAD-US v20 polygon) at
     ``site/public/data/boundaries/<slug>.geojson`` (see
     ``scripts/06_extract_padus_from_gdb.py``); this helper reads that file
     and returns an ``ee.FeatureCollection`` so the batch exporter can use
