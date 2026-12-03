@@ -71,6 +71,13 @@ PADUS_UNIT_ALIASES: dict[str, list[str]] = {
         "White Sands National Park",
         "White Sands National Monument",
     ],
+    # Redesignated from National Monument on 2026-10-20 (Chiricahua
+    # National Park Act); boundary unchanged, so the PAD-US v20 monument
+    # polygon is the park polygon.
+    "Chiricahua National Park": [
+        "Chiricahua National Park",
+        "Chiricahua National Monument",
+    ],
 }
 
 

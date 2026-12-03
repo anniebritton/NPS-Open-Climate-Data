@@ -1,8 +1,9 @@
 # NPS Open Climate Data
 
 Pre-processed climate time series, trend tests, and a public website
-covering every one of the 63 US National Parks. Built on
-**DAYMET v4**, **ERA5-Land**, and **USGS PAD-US 4.1** via Google Earth
+covering every one of the 64 US National Parks. Built on
+**DAYMET v4**, **ERA5-Land**, and **USGS PAD-US** boundaries (v2.0 in
+Earth Engine; v4.1 for parks redesignated after 2018) via Google Earth
 Engine.
 
 - 🌐 **Site:** <https://anniebritton.github.io/NPS-Open-Climate-Data/>
@@ -15,7 +16,7 @@ Engine.
 
 ```
 nps_climate_data/        # Python package
-  parks.py               # Registry of all 63 National Parks
+  parks.py               # Registry of all 64 National Parks
   datasets.py            # DAYMET / ERA5 band configs (verified vs EE catalog)
   utils.py               # PAD-US boundary lookup + multipart-unit splitting
   core.py                # EE reduceRegion pipeline
@@ -61,7 +62,7 @@ through ISO date strings unmodified.
 ## Building the site end-to-end
 
 ```bash
-# 1. Run the Earth Engine batch (slow; ~hours for all 63 parks):
+# 1. Run the Earth Engine batch (slow; ~hours for all 64 parks):
 earthengine authenticate
 python scripts/01_export_all_parks.py --start 1980-01-01
 
@@ -164,7 +165,7 @@ python -c "import geopandas as gpd; print(gpd.read_file('boundaries/yellowstone.
 
 ## Data coverage
 
-All 63 designated National Parks have raw daily series, annual /
+All 64 designated National Parks have raw daily series, annual /
 seasonal aggregates, Mann–Kendall + Theil–Sen trend tests, monthly
 trend / seasonal-cycle decomposition, and per-park JSON summaries
 committed under `site/public/data/parks/`. Three small island parks
@@ -192,7 +193,7 @@ own time series, in addition to the union-level summary.
   an adjacent coastal pixel, or switch to MERRA-2.
 - **Inline multiple-comparisons caveat.** The methodology page
   Limitations grid documents that the deployed `significant_95` flags
-  aren't FDR-corrected (~14 variables × 63 parks; ~5% false positives
+  aren't FDR-corrected (~14 variables × 64 parks; ~5% false positives
   expected at p < 0.05). The flag itself doesn't carry an inline
   caveat — adding a tooltip next to each one would close the only
   interpretive gap a casual reader could fall into.

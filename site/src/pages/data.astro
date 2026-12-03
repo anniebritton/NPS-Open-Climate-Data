@@ -89,7 +89,7 @@ const liveEndpoints = [
   { title: "All-parks boundary FeatureCollection",
     path: `${base}data/boundaries/all_parks.geojson`,
     example: `${base}data/boundaries/all_parks.geojson`,
-    desc: "All 63 parks in one FeatureCollection, with each park's headline warming slope exposed as feature properties." },
+    desc: "All 64 parks in one FeatureCollection, with each park's headline warming slope exposed as feature properties." },
 ];
 
 const downloadHelperScript = `# Pure-stdlib helper that pulls + caches the Zenodo archives, then
@@ -263,7 +263,7 @@ gdf = gpd.read_file("boundaries/yellowstone.geojson")`}</code></pre>
           and <a href="https://github.com/anniebritton/NPS-Open-Climate-Data/blob/main/docs/DATA_QC.md"
              target="_blank" rel="noopener"><code>docs/DATA_QC.md</code></a>).
           They are <em>derived</em> products — polygon-averaged
-          ERA5-Land and DAYMET fields aggregated over PAD-US 4.1
+          ERA5-Land and DAYMET fields aggregated over PAD-US
           boundaries, not station observations.
         </p>
       </div>

@@ -1,5 +1,5 @@
 """
-Centroid + approximate-area table for all 63 US National Parks.
+Centroid + approximate-area table for all 64 US National Parks.
 
 Used to generate approximate boundary GeoJSONs for the website when real
 PAD-US polygons aren't available locally (e.g. in CI before the EE export
@@ -29,6 +29,7 @@ PARK_GEOGRAPHY: dict[str, tuple[float, float, float]] = {
     "crater-lake": (42.94, -122.10, 741),
     "cuyahoga-valley": (41.28, -81.56, 133),
     "death-valley": (36.50, -117.10, 13793),
+    "chiricahua": (32.01, -109.35, 49),
     "denali": (63.33, -150.50, 24585),
     "dry-tortugas": (24.63, -82.87, 262),
     "everglades": (25.28, -80.90, 6107),

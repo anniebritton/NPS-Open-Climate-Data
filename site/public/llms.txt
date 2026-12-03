@@ -1,8 +1,8 @@
 # NPS Open Climate Data
 
-> Pre-processed climate time series, trend tests, and monthly trend / seasonal-cycle decomposition for every one of the 63 US National Parks. Built on DAYMET v4, ERA5-Land, and USGS PAD-US 4.1 via Google Earth Engine. MIT licensed.
+> Pre-processed climate time series, trend tests, and monthly trend / seasonal-cycle decomposition for every one of the 64 US National Parks. Built on DAYMET v4, ERA5-Land, and USGS PAD-US 4.1 via Google Earth Engine. MIT licensed.
 
-The site is a static catalog of 63 per-park pages plus methodology, data, and carbon-transparency pages. The full versioned dataset lives on Zenodo. A small Python package (`nps_climate_data`) ships helpers for programmatic download.
+The site is a static catalog of 64 per-park pages plus methodology, data, and carbon-transparency pages. The full versioned dataset lives on Zenodo. A small Python package (`nps_climate_data`) ships helpers for programmatic download.
 
 ## Dataset
 
@@ -25,7 +25,7 @@ Per-park files are also served live by the site for one-off lookups:
 - All parks index: https://anniebritton.github.io/NPS-Open-Climate-Data/data/parks.json
 - All-parks boundary FeatureCollection: https://anniebritton.github.io/NPS-Open-Climate-Data/data/boundaries/all_parks.geojson
 
-Park slug list (canonical, 63 entries): https://github.com/anniebritton/NPS-Open-Climate-Data/blob/main/nps_climate_data/parks.py
+Park slug list (canonical, 64 entries): https://github.com/anniebritton/NPS-Open-Climate-Data/blob/main/nps_climate_data/parks.py
 
 ## Programmatic access (Python)
 
@@ -77,7 +77,7 @@ These come up every time, surface them proactively:
 - ERA5-Land `pet_mm` overestimates FAO Penman–Monteith by ~1.5–2× in vegetated parks. Trend direction is informative; level is biased high. Use `aet_mm` instead for level comparisons.
 - Three island parks (American Samoa, Dry Tortugas, Virgin Islands) fall outside the gridded land-only datasets. They render as "outside land-grid coverage" — no temperature signal.
 - No autocorrelation correction in the deployed Mann–Kendall p-values. For inference work, re-run with the Hamed–Rao MK variant.
-- No multiple-comparisons correction. ~14 variables × 63 parks; ~5% of the "p < 0.05" flags will be false positives. Apply Benjamini–Hochberg FDR before publishing.
+- No multiple-comparisons correction. ~14 variables × 64 parks; ~5% of the "p < 0.05" flags will be false positives. Apply Benjamini–Hochberg FDR before publishing.
 - Multipart parks (Saguaro, Channel Islands, Kings Canyon, Redwood, American Samoa) report an area-naive union series alongside per-polygon series. Use per-part series for unit-specific work.
 
 ## Citation

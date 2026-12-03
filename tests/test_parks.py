@@ -1,9 +1,9 @@
 from nps_climate_data.parks import get_parks, get_park, NATIONAL_PARKS
 
 
-def test_all_63_parks_present():
+def test_all_64_parks_present():
     parks = get_parks()
-    assert len(parks) == 63
+    assert len(parks) == 64
 
 
 def test_slugs_unique():

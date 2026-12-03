@@ -1,4 +1,4 @@
-"""Submit Earth Engine export tasks for all 63 US National Parks.
+"""Submit Earth Engine export tasks for all 64 US National Parks.
 
 Tasks run serverlessly on GEE infrastructure and write per-park CSVs to
 a Google Drive folder. Once submitted you can close the terminal — tasks
@@ -15,7 +15,7 @@ Usage::
     # Submit for a subset of parks
     python scripts/01_export_all_parks.py --slugs yellowstone glacier
 
-    # Submit and block until all tasks finish (~2-4 hours for 63 parks)
+    # Submit and block until all tasks finish (~2-4 hours for 64 parks)
     python scripts/01_export_all_parks.py --wait
 
 Monitor running tasks at: https://code.earthengine.google.com/tasks
@@ -43,7 +43,7 @@ def main():
     p.add_argument("--drive-folder", default="NPS_Climate_Data",
                    help="Google Drive folder name for exported CSVs")
     p.add_argument("--slugs", nargs="*",
-                   help="Optional subset of park slugs (default: all 63 parks)")
+                   help="Optional subset of park slugs (default: all 64 parks)")
     p.add_argument("--wait", action="store_true",
                    help="Block and poll until all tasks complete")
     args = p.parse_args()
