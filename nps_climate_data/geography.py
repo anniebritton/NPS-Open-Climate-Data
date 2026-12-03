@@ -1,5 +1,5 @@
 """
-Centroid + approximate-area table for all 63 US National Parks.
+Centroid + approximate-area table for all 64 US National Parks.
 
 Used to generate approximate boundary GeoJSONs for the website when real
 PAD-US polygons aren't available locally (e.g. in CI before the EE export
@@ -25,6 +25,7 @@ PARK_GEOGRAPHY: dict[str, tuple[float, float, float]] = {
     "capitol-reef": (38.37, -111.27, 979),
     "carlsbad-caverns": (32.18, -104.44, 189),
     "channel-islands": (34.01, -119.42, 1009),
+    "chiricahua": (32.01, -109.35, 49),
     "congaree": (33.79, -80.78, 107),
     "crater-lake": (42.94, -122.10, 741),
     "cuyahoga-valley": (41.28, -81.56, 133),

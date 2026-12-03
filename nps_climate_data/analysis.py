@@ -125,11 +125,18 @@ def annual(df: pd.DataFrame) -> pd.DataFrame:
         elif col in MEAN_VARS:
             agg[col] = "mean"
     out = g.agg(agg).reset_index()
-    # require >=330 non-null daily obs per year for the aggregate to count
+    # require >=330 daily rows per year for the year to count at all
     counts = g.size().reset_index(name="n_days")
     out = out.merge(counts, on="year")
     out = out[out["n_days"] >= 330].drop(columns="n_days")
-    return out
+    # ...and >=330 non-null daily values per variable. pandas' sum() returns
+    # 0.0 for an all-NaN group, which turned masked ERA5-Land series (e.g.
+    # small ocean islands with no land pixels) into fake zero totals.
+    valid = g.count().reindex(out["year"].values)
+    for col in agg:
+        bad = (valid[col] < 330).to_numpy()
+        out.loc[bad, col] = np.nan
+    return out.reset_index(drop=True)
 
 
 def seasonal(df: pd.DataFrame) -> pd.DataFrame:
@@ -155,7 +162,8 @@ def seasonal(df: pd.DataFrame) -> pd.DataFrame:
         if col in ("date", "year", "month", "season"):
             continue
         if col in SUM_VARS:
-            agg[col] = "sum"
+            # min_count=1: an all-NaN season is missing, not a 0.0 total
+            agg[col] = lambda x: x.sum(min_count=1)
         elif col in MEAN_VARS:
             agg[col] = "mean"
     return d.groupby(["year", "season"]).agg(agg).reset_index()
@@ -362,7 +370,7 @@ def decompose_monthly(
 
     # Round to 4 decimals on the long monthly arrays — the chart layer
     # never needs more precision than that and the saved bytes matter
-    # when we're emitting decomposition for 14 variables × 63 parks.
+    # when we're emitting decomposition for 14 variables × 64 parks.
     def _r(v: float) -> float | None:
         return None if np.isnan(v) else round(float(v), 4)
 

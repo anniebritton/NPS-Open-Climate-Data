@@ -126,7 +126,7 @@ function sparklinePath(series: { value: number | null }[]): string {
     "@type": "Dataset",
     "name": "NPS Open Climate Data v1.1.0",
     "alternateName": "Open Climate Data — US National Parks",
-    "description": "Pre-processed climate time series, Mann–Kendall + Theil–Sen trend tests, and monthly trend / seasonal-cycle decomposition for every one of the 63 US National Parks. Built on DAYMET v4, ERA5-Land, and USGS PAD-US 4.1 via Google Earth Engine.",
+    "description": "Pre-processed climate time series, Mann–Kendall + Theil–Sen trend tests, and monthly trend / seasonal-cycle decomposition for every one of the 63 US National Parks. Built on DAYMET v4, ERA5-Land, and USGS PAD-US boundaries (v2.0 in Google Earth Engine; v4.1 for Gateway Arch, Indiana Dunes, New River Gorge, and White Sands) via Google Earth Engine.",
     "url": "https://anniebritton.github.io/NPS-Open-Climate-Data/",
     "identifier": ["10.5281/zenodo.20054028", "https://doi.org/10.5281/zenodo.20054028"],
     "version": "v1.1.0",
@@ -212,7 +212,7 @@ function sparklinePath(series: { value: number | null }[]): string {
       <div class="hero-content">
         <h1>The story of climate<br/>change, park by park.</h1>
         <p>
-          Every one of the 63 US National Parks, with its own daily record of
+          Every one of the 64 US National Parks, with its own daily record of
           temperature, precipitation, snowpack, evaporation, solar radiation, and wind
           — reduced from reanalysis data, tested for statistical trends,
           and ready to download.
@@ -275,7 +275,7 @@ function sparklinePath(series: { value: number | null }[]): string {
   </section>
 
   <section class="container section" id="parks">
-    <span class="kicker">All 63 parks</span>
+    <span class="kicker">All 64 parks</span>
     <h2>Browse the parks</h2>
     <p style="color:var(--ink);max-width:70ch">
       Each tile summarises a park's mean annual temperature since {startYear}
@@ -340,7 +340,7 @@ function sparklinePath(series: { value: number | null }[]): string {
             ) : null}
             <div class="park-headline">
               <span class="park-total">{hasData && totalF != null ? (totalF >= 0 ? "+" : "") + totalF.toFixed(1) + "°F" : "—"}</span>
-              <span class="park-since">{hasData ? `since ${p.period?.start_year ?? 1980}` : "outside land-grid coverage"}</span>
+              <span class="park-since">{hasData ? `since ${p.period?.start_year ?? 1980}` : (Object.keys(p.headline_trends ?? {}).length ? "no mean-temperature series" : "outside land-grid coverage")}</span>
               {hasData && psig ? <span class="sig-mark" title={`${fmtSlope(slope)} °F/yr, p<0.05`}>✓</span> : null}
             </div>
             {hasData ? (
@@ -419,7 +419,7 @@ function sparklinePath(series: { value: number | null }[]): string {
               <li>PRISM &amp; GRIDMET for CONUS</li>
               <li>Autocorrelation-corrected MK (Hamed &amp; Rao 1998)</li>
               <li>Per-pixel trend maps inside the park boundary</li>
-              <li>National Monuments / Recreation Areas beyond the 63</li>
+              <li>National Monuments / Recreation Areas beyond the 64</li>
             </ul>
           </div>
         </div>

@@ -1,5 +1,5 @@
 """
-Registry of the 63 designated US National Parks.
+Registry of the 64 designated US National Parks.
 
 Each entry is (unit_name, state_code, slug). `unit_name` matches PAD-US
 `Unit_Nm`. Parks with disjoint geometries (multipart units) are split
@@ -22,6 +22,7 @@ NATIONAL_PARKS: list[tuple[str, str, str]] = [
     ("Capitol Reef National Park", "UT", "capitol-reef"),
     ("Carlsbad Caverns National Park", "NM", "carlsbad-caverns"),
     ("Channel Islands National Park", "CA", "channel-islands"),
+    ("Chiricahua National Park", "AZ", "chiricahua"),
     ("Congaree National Park", "SC", "congaree"),
     ("Crater Lake National Park", "OR", "crater-lake"),
     ("Cuyahoga Valley National Park", "OH", "cuyahoga-valley"),
@@ -99,7 +100,7 @@ MULTIPART_PARKS: dict[str, list[str]] = {
 
 
 def get_parks() -> list[dict]:
-    """Return all 63 national parks as a list of dicts."""
+    """Return all 64 national parks as a list of dicts."""
     return [
         {"unit_name": n, "state": s, "slug": slug, "multipart": slug in MULTIPART_PARKS}
         for n, s, slug in NATIONAL_PARKS

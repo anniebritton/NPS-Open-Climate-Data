@@ -7,7 +7,7 @@ at ``data/PADUS4_1Geodatabase/`` (gitignored), and run this script.
 Resulting GeoJSON files are small enough to commit, so CI doesn't need
 network access to USGS.
 
-For each of the 63 national parks:
+For each of the 64 national parks:
 1. Match by Unit_Nm (with the same aliases used for EE boundary lookups).
 2. Union all proclamation features for that park (multi-district parks
    produce a MultiPolygon; single-contiguous parks produce a Polygon).
@@ -58,7 +58,7 @@ def main() -> None:
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 
-    # Read the full NPS subset once (much faster than 63 filtered reads).
+    # Read the full NPS subset once (much faster than 64 filtered reads).
     gdf = gpd.read_file(
         GDB,
         layer=LAYER,

@@ -1,9 +1,9 @@
 from nps_climate_data.parks import get_parks, get_park, NATIONAL_PARKS
 
 
-def test_all_63_parks_present():
+def test_all_64_parks_present():
     parks = get_parks()
-    assert len(parks) == 63
+    assert len(parks) == 64
 
 
 def test_slugs_unique():
@@ -24,3 +24,14 @@ def test_multipart_flags_set():
     assert saguaro["multipart"] is True
     yellowstone = get_park("yellowstone")
     assert yellowstone["multipart"] is False
+
+
+def test_parks_added_after_archive_raise_clearly():
+    import pytest
+    from nps_climate_data import download
+
+    for slug in download.NOT_IN_ARCHIVE:
+        assert get_park(slug) is not None
+        for fn in (download.fetch_summary, download.fetch_boundary, download.fetch_daily):
+            with pytest.raises(FileNotFoundError, match="added after Zenodo record"):
+                fn(slug)

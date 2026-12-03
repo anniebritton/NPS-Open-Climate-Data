@@ -103,9 +103,24 @@ const COLOR_BY_KIND: Record<string, string> = {
 const zenodoDoi = "10.5281/zenodo.20054028";
 const zenodoUrl = `https://doi.org/${zenodoDoi}`;
 const bibKey = `britton2026nps_${summary.slug.replace(/-/g, "_")}`;
-const citationProse = `Britton, A., & Pritchard, I. (2026). ${summary.unit_name} climate series, in NPS Open Climate Data v1.1.0 [Data set]. Zenodo. ${zenodoUrl}`;
-const citationApa = `Britton, A., & Pritchard, I. (2026). ${summary.unit_name} climate series, in NPS Open Climate Data v1.1.0 [Data set]. Zenodo. ${zenodoUrl}`;
-const citationBibtex = `@dataset{${bibKey},
+// Parks added after the v1.1.0 Zenodo release (Chiricahua was redesignated
+// a National Park on 2026-10-20). They are live on the site but not in the
+// archive yet, so their page must not point at Zenodo for their data.
+const NOT_IN_ZENODO = new Set(["chiricahua"]);
+const inZenodo = !NOT_IN_ZENODO.has(summary.slug);
+// Parks whose v1.1.0 Zenodo summary stores fully masked ERA5-Land totals as
+// 0.0 (fixed in the live JSON); their pages carry an erratum.
+const ZENODO_ZERO_ERRATUM = new Set(["american-samoa", "virgin-islands", "dry-tortugas", "channel-islands"]);
+// Variables that only ERA5-Land provides; if none has a trend, the park's
+// series is DAYMET-only (e.g. Dry Tortugas).
+const ERA5_ONLY_VARS = ["tmean_c", "pet_mm", "aet_mm", "snowfall_mm", "snowmelt_mm", "snow_cover_pct", "snow_depth_we_mm", "wind_speed_ms"];
+const hasEra5 = (summary.trends ?? []).some((t: any) => ERA5_ONLY_VARS.includes(t.variable));
+const repoUrl = "https://github.com/anniebritton/NPS-Open-Climate-Data";
+const citationProse = inZenodo
+  ? `Britton, A., & Pritchard, I. (2026). ${summary.unit_name} climate series, in NPS Open Climate Data v1.1.0 [Data set]. Zenodo. ${zenodoUrl}`
+  : `Britton, A., & Pritchard, I. (2026). ${summary.unit_name} climate series, in NPS Open Climate Data (not yet in a versioned release) [Data set]. ${repoUrl}`;
+const citationApa = citationProse;
+const citationBibtex = inZenodo ? `@dataset{${bibKey},
   author       = {Britton, Annie and Pritchard, Ian},
   title        = {{${summary.unit_name} climate series, in NPS Open
                   Climate Data v1.1.0}},
@@ -114,6 +129,12 @@ const citationBibtex = `@dataset{${bibKey},
   version      = {v1.1.0},
   doi          = {${zenodoDoi}},
   url          = {${zenodoUrl}}
+}` : `@dataset{${bibKey},
+  author       = {Britton, Annie and Pritchard, Ian},
+  title        = {{${summary.unit_name} climate series, in NPS Open
+                  Climate Data (not yet in a versioned release)}},
+  year         = {2026},
+  url          = {${repoUrl}}
 }`;
 
 // Per-variable overrides for cases where the kind-based default doesn't read
@@ -149,12 +170,19 @@ const trendRows = (() => {
     <a href={base} style="font-size:0.9rem;">← All parks</a>
     <span class="kicker" style="margin-top:0.8rem;display:block">{summary.state}</span>
     <h1>{summary.unit_name}</h1>
+    {trends.length > 0 ? (
     <p style="color:var(--ink);max-width:70ch">
-      Daily {summary.multipart ? "per-unit" : "park-wide"} climate series
-      from <strong>{period.start_year}</strong> to <strong>{period.end_year}</strong>,
-      reduced from DAYMET v4 {summary.state.includes("AK") || summary.state === "AS" || summary.state === "VI" ? "/ ERA5-Land" : "+ ERA5-Land"}
-      over the real PAD-US 4.1 park boundary.
-    </p>
+        Daily {summary.multipart ? "per-unit" : "park-wide"} climate series
+        from <strong>{period.start_year}</strong> to <strong>{period.end_year}</strong>,
+        reduced from {!hasEra5 ? "DAYMET v4" : summary.state.includes("AK") || summary.state === "AS" || summary.state === "VI" ? "ERA5-Land" : "DAYMET v4 + ERA5-Land"}
+        over the official PAD-US park boundary.
+      </p>
+    ) : (
+      <p style="color:var(--ink);max-width:70ch">
+        No climate series is available for this park: it lies outside
+        DAYMET coverage, and ERA5-Land masks it as ocean.
+      </p>
+    )}
 
     <div class="map-beside-stripes" style="margin-top:1.4rem">
       <div>
@@ -188,10 +216,12 @@ const trendRows = (() => {
 
   <section class="container section park-section">
     <h2>Headline trends</h2>
-    <p style="color:var(--ink)">
-      Theil–Sen slope estimates with Mann–Kendall p-values. Trends marked
-      ✓ are statistically significant at the 95% level.
-    </p>
+    {trends.length > 0 && (
+      <p style="color:var(--ink)">
+        Theil–Sen slope estimates with Mann–Kendall p-values. Trends marked
+        ✓ are statistically significant at the 95% level.
+      </p>
+    )}
     <div class="trend-grid">
       {headlineCards.map((c: any) => (
         <div class={`trend-card ${c.meta.kind === "temperature" ? "" : c.meta.kind === "precip" ? "cool" : ""}`}>
@@ -208,6 +238,7 @@ const trendRows = (() => {
     </div>
   </section>
 
+  {trends.length > 0 && (
   <section class="container section park-section">
     <h2>Time series & trends</h2>
     <p style="color:var(--ink);max-width:70ch">
@@ -298,15 +329,32 @@ const trendRows = (() => {
       ))}
     </div>
   </section>
+  )}
 
   <section class="container section park-section">
     <h2>Download the data</h2>
-    <p style="color:var(--ink);max-width:70ch">
-      Everything is open-licensed (MIT). The first two buttons fetch
-      <em>just this park</em>; the third pulls the bulk daily CSV
-      archive from Zenodo, which contains the raw daily series for
-      <strong>all 63 parks</strong> (≈150 MB).
-    </p>
+    {inZenodo ? (
+      <p style="color:var(--ink);max-width:70ch">
+        Everything is open-licensed (MIT). The first two buttons fetch
+        <em>just this park</em>; the third pulls the bulk daily CSV
+        archive from Zenodo, which contains the raw daily series for
+        <strong>all 63 parks</strong> in v1.1.0 (~142 MB).
+      </p>
+    ) : (
+      <p style="color:var(--ink);max-width:70ch">
+        Everything is open-licensed (MIT). This park was added after the
+        v1.1.0 Zenodo release, so its raw daily series is not in that
+        archive yet; it will be included in the next versioned release.
+        The summary JSON and boundary below are current.
+      </p>
+    )}
+    {ZENODO_ZERO_ERRATUM.has(summary.slug) && (
+      <p style="color:var(--ink);max-width:70ch">
+        Erratum: the v1.1.0 Zenodo summary archive stores this park's fully
+        masked ERA5-Land totals as 0.0. Treat them as missing; the summary
+        JSON below is corrected.
+      </p>
+    )}
     <div class="park-download-grid">
       <a class="park-download-card" href={`${base}data/parks/${summary.slug}.json`} download>
         <span class="park-download-kind">JSON · this park</span>
@@ -316,13 +364,13 @@ const trendRows = (() => {
       <a class="park-download-card" href={`${base}data/boundaries/${summary.slug}.geojson`} download>
         <span class="park-download-kind">GeoJSON · this park</span>
         <span class="park-download-title">Boundary GeoJSON</span>
-        <span class="park-download-desc">PAD-US 4.1 proclamation polygon, dissolved, simplified to 50 m, in WGS84.</span>
+        <span class="park-download-desc">PAD-US proclamation polygon, dissolved, simplified to 50 m, in WGS84.</span>
       </a>
-      <a class="park-download-card" href="https://zenodo.org/records/20054028/files/nps-open-climate-data-v1.1.0-daily.zip?download=1" target="_blank" rel="noopener">
+      {inZenodo && <a class="park-download-card" href="https://zenodo.org/records/20054028/files/nps-open-climate-data-v1.1.0-daily.zip?download=1" target="_blank" rel="noopener">
         <span class="park-download-kind">Zenodo · all 63 parks</span>
         <span class="park-download-title">Daily CSVs (bulk, ~142 MB)</span>
         <span class="park-download-desc">Raw 1980–2025 daily series for every park, gzipped. Use <code>nps.fetch_daily("{summary.slug}")</code> if you only want this one — see the <a href={base + "data#downloads"}>Data page</a>.</span>
-      </a>
+      </a>}
     </div>
     <h3 style="margin-top:1.6rem">Cite this park</h3>
     <CitationBox prose={citationProse} bibtex={citationBibtex} apa={citationApa} />

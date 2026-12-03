@@ -1,5 +1,5 @@
 """
-Geography table must cover all 63 parks, with plausible US lat/lon and
+Geography table must cover all 64 parks, with plausible US lat/lon and
 positive area. The circle-polygon generator must produce a closed ring
 of the right arity.
 """

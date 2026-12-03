@@ -74,12 +74,19 @@ const tocItems = [
             </p>
           </article>
           <article class="source-card">
-            <span class="source-card-tag">USGS PAD-US 4.1</span>
+            <span class="source-card-tag">USGS PAD-US 2.0 / 4.1</span>
             <h3>Official park boundaries</h3>
             <p>
-              Matched by <code>Unit_Nm</code> with alias handling for
-              Alaskan "National Park and Preserve" units, dissolved per
-              park, simplified to 50 m in Albers, then reprojected to WGS84.
+              Climate reductions use the PAD-US 2.0 proclamation layer
+              hosted in Earth Engine, matched by <code>Unit_Nm</code> with
+              alias handling for Alaskan "National Park and Preserve" units
+              and for redesignated parks (e.g. Chiricahua, listed under its
+              former National Monument name). Gateway Arch, Indiana Dunes,
+              New River Gorge, and White Sands are absent from that layer and
+              use PAD-US 4.1 polygons instead. The downloadable boundary
+              files are PAD-US 4.1 polygons dissolved per park, simplified
+              to 50 m in Albers, then reprojected to WGS84 (Chiricahua's
+              is the PAD-US 2.0 polygon, simplified to 50 m).
             </p>
           </article>
         </div>
@@ -322,7 +329,7 @@ const tocItems = [
             <span class="limit-tag limit-tag--stats">Statistics</span>
             <h3>No multiple-comparisons correction</h3>
             <p>
-              ~14 variables × 63 parks ≈ 880 tests; ~5% will be
+              ~14 variables × 64 parks ≈ 900 tests; ~5% will be
               false-positive at p&nbsp;&lt;&nbsp;0.05 under the null.
               Apply Benjamini–Hochberg FDR<sup><a href="#cite-bh">10</a></sup>
               or Bonferroni for inference.
@@ -372,12 +379,27 @@ const tocItems = [
 
           <article class="limit-card">
             <span class="limit-tag limit-tag--coverage">Coverage</span>
+            <h3>2025 in the v1.1.0 release</h3>
+            <p>
+              DAYMET had not published 2025 when v1.1.0 was exported, so for
+              DAYMET-covered parks the 2025 Tmax, Tmin, and precipitation
+              values fall back to ERA5-Land where it has land pixels
+              (otherwise they are missing), and radiation, SWE, and vapor
+              pressure end in 2024. Chiricahua, exported later, uses DAYMET
+              for 2025. The next full rerun will align all parks.
+            </p>
+          </article>
+
+          <article class="limit-card">
+            <span class="limit-tag limit-tag--coverage">Coverage</span>
             <h3>Land-only grid coverage</h3>
             <p>
-              Three small island parks (American Samoa, Dry Tortugas,
-              Virgin Islands) fall inside sea-masked ERA5-Land pixels
-              and aren't covered by DAYMET. The site labels them
-              "outside land-grid coverage" and renders no charts.
+              American Samoa and Virgin Islands fall inside sea-masked
+              ERA5-Land pixels and aren't covered by DAYMET, so they have
+              no climate series (values are missing, not zero). Dry
+              Tortugas has DAYMET temperature, precipitation, radiation,
+              SWE, and vapor pressure but no ERA5-Land variables,
+              including mean temperature.
             </p>
           </article>
         </div>
@@ -402,7 +424,8 @@ const tocItems = [
             <a href="https://doi.org/10.24381/cds.e2161bac" target="_blank" rel="noopener">https://doi.org/10.24381/cds.e2161bac</a>
           </li>
           <li>
-            U.S. Geological Survey, Gap Analysis Project. <em>PAD-US 4.1:
+            U.S. Geological Survey, Gap Analysis Project. <em>PAD-US 2.0.</em>
+            <a href="https://doi.org/10.5066/P955KPLE" target="_blank" rel="noopener">https://doi.org/10.5066/P955KPLE</a>; <em>PAD-US 4.1:
             Protected Areas Database of the United States.</em>
             <a href="https://doi.org/10.5066/P96WBCHS" target="_blank" rel="noopener">https://doi.org/10.5066/P96WBCHS</a>
           </li>

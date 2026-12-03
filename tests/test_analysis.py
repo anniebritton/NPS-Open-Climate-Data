@@ -151,3 +151,33 @@ def test_climate_stripes_shape():
     assert len(stripes) == ann.shape[0]
     for s in stripes:
         assert {"year", "value", "z"}.issubset(s)
+
+
+def test_all_nan_sum_vars_are_missing_not_zero():
+    """A fully masked series (e.g. ERA5-Land over a small ocean island) must
+    aggregate to NaN, not to a 0.0 precipitation total."""
+    import numpy as np
+    import pandas as pd
+    from nps_climate_data.analysis import annual, seasonal
+
+    dates = pd.date_range("2000-01-01", "2001-12-31", freq="D")
+    df = pd.DataFrame({"date": dates, "prcp_mm": np.nan, "tmean_c": 10.0})
+    a = annual(df)
+    assert len(a) == 2
+    assert a["prcp_mm"].isna().all()
+    assert (a["tmean_c"] == 10.0).all()
+    s = seasonal(df)
+    assert s["prcp_mm"].isna().all()
+
+
+def test_partial_year_variable_is_masked():
+    import numpy as np
+    import pandas as pd
+    from nps_climate_data.analysis import annual
+
+    dates = pd.date_range("2000-01-01", "2000-12-31", freq="D")
+    prcp = np.ones(len(dates))
+    prcp[:100] = np.nan  # only 266 valid days
+    a = annual(pd.DataFrame({"date": dates, "prcp_mm": prcp, "tmean_c": 5.0}))
+    assert np.isnan(a.loc[0, "prcp_mm"])
+    assert a.loc[0, "tmean_c"] == 5.0

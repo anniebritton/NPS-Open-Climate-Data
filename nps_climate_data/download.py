@@ -35,6 +35,20 @@ ZENODO_RECORD = "20054028"
 ZENODO_DOI = "10.5281/zenodo.20054028"
 DATASET_VERSION = "v1.1.0"
 _BASE_URL = f"https://zenodo.org/records/{ZENODO_RECORD}/files"
+
+# Parks added to the registry after the archive release above. Their summary
+# JSON and boundary are served live by the site but are not in the Zenodo zips.
+NOT_IN_ARCHIVE = {"chiricahua"}
+_SITE_DATA = "https://anniebritton.github.io/NPS-Open-Climate-Data/data"
+
+
+def _require_archived(slug: str) -> None:
+    if slug in NOT_IN_ARCHIVE:
+        raise FileNotFoundError(
+            f"{slug!r} was added after Zenodo record {ZENODO_RECORD} and is not in "
+            f"its archives yet. Live files: {_SITE_DATA}/parks/{slug}.json and "
+            f"{_SITE_DATA}/boundaries/{slug}.geojson"
+        )
 _ROOT_DIR = f"nps-open-climate-data-{DATASET_VERSION}"
 
 ArchiveKind = Literal["all", "daily", "summary", "boundaries"]
@@ -115,6 +129,7 @@ def _content_root(extract_root: Path) -> Path:
 
 def fetch_summary(slug: str, *, force: bool = False) -> dict[str, Any]:
     """Return the per-park summary JSON for ``slug``."""
+    _require_archived(slug)
     root = _content_root(fetch_archive("summary", force=force))
     path = root / "summary" / f"{slug}.json"
     if not path.is_file():
@@ -123,7 +138,8 @@ def fetch_summary(slug: str, *, force: bool = False) -> dict[str, Any]:
 
 
 def fetch_boundary(slug: str, *, force: bool = False) -> dict[str, Any]:
-    """Return the parsed PAD-US 4.1 boundary GeoJSON for ``slug``."""
+    """Return the parsed PAD-US 4.1 boundary GeoJSON for ``slug`` (v1.1.0 archive)."""
+    _require_archived(slug)
     root = _content_root(fetch_archive("boundaries", force=force))
     path = root / "boundaries" / f"{slug}.geojson"
     if not path.is_file():
@@ -138,6 +154,7 @@ def fetch_daily(slug: str, *, force: bool = False):
     polygon; this function concatenates them with a ``part`` column so
     callers can group / filter as needed.
     """
+    _require_archived(slug)
     import pandas as pd  # imported lazily so JSON-only callers don't pay
 
     root = _content_root(fetch_archive("daily", force=force))
