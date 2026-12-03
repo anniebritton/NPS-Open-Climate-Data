@@ -171,14 +171,16 @@ trend / seasonal-cycle decomposition, and per-park JSON summaries
 committed under `site/public/data/parks/`. American Samoa and Virgin
 Islands fall outside DAYMET and are masked as ocean by ERA5-Land, so
 they have no climate series (values are null, not zero). Dry Tortugas
-has DAYMET Tmax, Tmin, and precipitation but no ERA5-Land variables,
+has DAYMET temperature, precipitation, radiation, SWE, and vapor
+pressure but no ERA5-Land variables,
 including mean temperature. Chiricahua, redesignated in October 2026,
 is on the site but not yet in the v1.1.0 Zenodo archive, so the
 `fetch_*` helpers raise for it until the next release.
 
 In v1.1.0, DAYMET had not yet published 2025, so for DAYMET-covered
 parks the 2025 Tmax, Tmin, and precipitation values fall back to
-ERA5-Land and srad/swe/vp end in 2024. Chiricahua, exported later,
+ERA5-Land where it has land pixels (otherwise they are missing), and
+srad/swe/vp end in 2024. Chiricahua, exported later,
 uses DAYMET for 2025. A full 64-park rerun will align them.
 
 | Coverage | Datasets used |
@@ -192,13 +194,14 @@ own time series, in addition to the union-level summary.
 
 ## Open items
 
-- **Tiny-island temperature signal.** American Samoa, Dry Tortugas
-  (ERA5-Land variables only), and Virgin Islands fall inside ERA5-Land pixels that are sea-masked
-  because the land fraction is too low for the ~11 km native grid,
-  and DAYMET doesn't cover the offshore islands. The site labels them
-  honestly ("outside land-grid coverage") but a real fix would pull
-  from ERA5-Single-Levels (which isn't land-masked), nearest-neighbour
-  an adjacent coastal pixel, or switch to MERRA-2.
+- **Tiny-island signal.** American Samoa, Dry Tortugas, and Virgin
+  Islands fall inside ERA5-Land pixels that are sea-masked because the
+  land fraction is too low for the ~11 km native grid. DAYMET covers
+  Dry Tortugas but not American Samoa or Virgin Islands, so those two
+  have no series and Dry Tortugas has no mean temperature or other
+  ERA5-only variables. A real fix would pull from ERA5-Single-Levels
+  (which isn't land-masked), nearest-neighbour an adjacent coastal
+  pixel, or switch to MERRA-2.
 - **Inline multiple-comparisons caveat.** The methodology page
   Limitations grid documents that the deployed `significant_95` flags
   aren't FDR-corrected (~14 variables × 64 parks; ~5% false positives

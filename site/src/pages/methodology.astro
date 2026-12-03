@@ -383,7 +383,8 @@ const tocItems = [
             <p>
               DAYMET had not published 2025 when v1.1.0 was exported, so for
               DAYMET-covered parks the 2025 Tmax, Tmin, and precipitation
-              values fall back to ERA5-Land, and radiation, SWE, and vapor
+              values fall back to ERA5-Land where it has land pixels
+              (otherwise they are missing), and radiation, SWE, and vapor
               pressure end in 2024. Chiricahua, exported later, uses DAYMET
               for 2025. The next full rerun will align all parks.
             </p>
@@ -396,8 +397,9 @@ const tocItems = [
               American Samoa and Virgin Islands fall inside sea-masked
               ERA5-Land pixels and aren't covered by DAYMET, so they have
               no climate series (values are missing, not zero). Dry
-              Tortugas has DAYMET Tmax, Tmin, and precipitation but no
-              ERA5-Land variables, including mean temperature.
+              Tortugas has DAYMET temperature, precipitation, radiation,
+              SWE, and vapor pressure but no ERA5-Land variables,
+              including mean temperature.
             </p>
           </article>
         </div>

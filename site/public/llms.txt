@@ -77,8 +77,9 @@ These come up every time, surface them proactively:
 
 - Polygon-averaged values, not station observations. Won't match a single weather station inside the park.
 - ERA5-Land `pet_mm` overestimates FAO Penman–Monteith by ~1.5–2× in vegetated parks. Trend direction is informative; level is biased high. Use `aet_mm` instead for level comparisons.
-- American Samoa and Virgin Islands fall outside DAYMET and are masked as ocean by ERA5-Land, so they have no climate series (all values null). Dry Tortugas has DAYMET Tmax, Tmin, and precipitation but no ERA5-Land variables, including mean temperature.
-- In v1.1.0, DAYMET had not yet published 2025, so for DAYMET-covered parks the 2025 Tmax, Tmin, and precipitation values fall back to ERA5-Land and srad/swe/vp end in 2024. Chiricahua (exported later) uses DAYMET for 2025.
+- Erratum: the v1.1.0 Zenodo summary archive stores fully masked ERA5-Land totals as 0.0 for American Samoa, Virgin Islands, Dry Tortugas, and Channel Islands sub-units 1–3 (and Dry Tortugas 2025 precipitation). Treat those as missing; the live per-park JSON is corrected.
+- American Samoa and Virgin Islands fall outside DAYMET and are masked as ocean by ERA5-Land, so they have no climate series (all values null). Dry Tortugas has DAYMET temperature, precipitation, radiation, SWE, and vapor pressure but no ERA5-Land variables, including mean temperature.
+- In v1.1.0, DAYMET had not yet published 2025, so for DAYMET-covered parks the 2025 Tmax, Tmin, and precipitation values fall back to ERA5-Land where it has land pixels (otherwise they are missing), and srad/swe/vp end in 2024. Chiricahua (exported later) uses DAYMET for 2025.
 - No autocorrelation correction in the deployed Mann–Kendall p-values. For inference work, re-run with the Hamed–Rao MK variant.
 - No multiple-comparisons correction. ~14 variables × 64 parks; ~5% of the "p < 0.05" flags will be false positives. Apply Benjamini–Hochberg FDR before publishing.
 - Multipart parks (Saguaro, Channel Islands, Kings Canyon, Redwood, American Samoa) report an area-naive union series alongside per-polygon series. Use per-part series for unit-specific work.

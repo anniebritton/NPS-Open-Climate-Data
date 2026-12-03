@@ -108,6 +108,13 @@ const bibKey = `britton2026nps_${summary.slug.replace(/-/g, "_")}`;
 // archive yet, so their page must not point at Zenodo for their data.
 const NOT_IN_ZENODO = new Set(["chiricahua"]);
 const inZenodo = !NOT_IN_ZENODO.has(summary.slug);
+// Parks whose v1.1.0 Zenodo summary stores fully masked ERA5-Land totals as
+// 0.0 (fixed in the live JSON); their pages carry an erratum.
+const ZENODO_ZERO_ERRATUM = new Set(["american-samoa", "virgin-islands", "dry-tortugas", "channel-islands"]);
+// Variables that only ERA5-Land provides; if none has a trend, the park's
+// series is DAYMET-only (e.g. Dry Tortugas).
+const ERA5_ONLY_VARS = ["tmean_c", "pet_mm", "aet_mm", "snowfall_mm", "snowmelt_mm", "snow_cover_pct", "snow_depth_we_mm", "wind_speed_ms"];
+const hasEra5 = (summary.trends ?? []).some((t: any) => ERA5_ONLY_VARS.includes(t.variable));
 const repoUrl = "https://github.com/anniebritton/NPS-Open-Climate-Data";
 const citationProse = inZenodo
   ? `Britton, A., & Pritchard, I. (2026). ${summary.unit_name} climate series, in NPS Open Climate Data v1.1.0 [Data set]. Zenodo. ${zenodoUrl}`
@@ -167,7 +174,7 @@ const trendRows = (() => {
     <p style="color:var(--ink);max-width:70ch">
         Daily {summary.multipart ? "per-unit" : "park-wide"} climate series
         from <strong>{period.start_year}</strong> to <strong>{period.end_year}</strong>,
-        reduced from DAYMET v4 {summary.state.includes("AK") || summary.state === "AS" || summary.state === "VI" ? "/ ERA5-Land" : "+ ERA5-Land"}
+        reduced from {!hasEra5 ? "DAYMET v4" : summary.state.includes("AK") || summary.state === "AS" || summary.state === "VI" ? "ERA5-Land" : "DAYMET v4 + ERA5-Land"}
         over the official PAD-US park boundary.
       </p>
     ) : (
@@ -209,15 +216,6 @@ const trendRows = (() => {
 
   <section class="container section park-section">
     <h2>Headline trends</h2>
-    {trends.length === 0 && (
-      <p style="color:var(--ink);max-width:70ch">
-        <strong>No climate series is available for this park.</strong>
-        It lies outside DAYMET coverage, and ERA5-Land masks it as ocean
-        (no land pixels fall inside the boundary), so every variable is
-        missing rather than zero. Erratum: the v1.1.0 Zenodo summary
-        archive stores these missing totals as 0.0; treat them as missing.
-      </p>
-    )}
     {trends.length > 0 && (
       <p style="color:var(--ink)">
         Theil–Sen slope estimates with Mann–Kendall p-values. Trends marked
@@ -348,6 +346,13 @@ const trendRows = (() => {
         v1.1.0 Zenodo release, so its raw daily series is not in that
         archive yet; it will be included in the next versioned release.
         The summary JSON and boundary below are current.
+      </p>
+    )}
+    {ZENODO_ZERO_ERRATUM.has(summary.slug) && (
+      <p style="color:var(--ink);max-width:70ch">
+        Erratum: the v1.1.0 Zenodo summary archive stores this park's fully
+        masked ERA5-Land totals as 0.0. Treat them as missing; the summary
+        JSON below is corrected.
       </p>
     )}
     <div class="park-download-grid">
